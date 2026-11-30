@@ -73,3 +73,7 @@ Cập nhật: 24/11/2026. Người dùng: anh Hưng, Area Manager 3 (AM3) Papax�
 ### Cẩm nang bản 3 (24/11)
 - Deadline công việc: đổi sang bảng giống file `Deadline báo cáo công việc hệ thống.xlsx` (Thời gian | Nội dung | Người nhận | Hình thức | x theo CH, AMs, Ms. Dung, Ms. Mai, Ms. Ly·Ngọc, Ms. Nhi, Ms. Thơm, MKT, Mr. Đoan, OM). Dữ liệu chỉ lấy từ file đó. Nhóm: Hằng ngày / tuần / tháng / Đào tạo / Nửa năm. Dòng hôm nay tô vàng.
 - Kiến thức vận hành: bỏ hình mặt cắt có đường chỉ dẫn, thay bằng sơ đồ mặt bằng 6 khu (bấm khu để lọc note) và mặt bằng bếp – kho 8 điểm An toàn đỏ. Nguồn: `tai-lieu/camnang/hb_v3.js`, patch `patch_v3.py`.
+
+### Basic Skill / Management Skill (30/11)
+- Cẩm nang có 5 tab: Deadline · Vận hành PPX · Quy định · **Basic Skill** · **Management Skill** (= Kiến thức ngành Module 7–16).
+- Basic Skill: 8 quy trình (đón khách, order quầy 10 bước, giao món, dọn – lau bàn, ca Cashier, kết ca doanh thu, B.L.A.S.T, đào tạo FOH). Dữ liệu `tai-lieu/camnang/basic_skill.js`, nguồn: FULL QT O2C ORDER QUẦY – PV 12.26.xlsx và 10 BẢNG CASHIER QUẦY T12.26.docx (anh Hưng gửi). Thêm quy trình mới: thêm phần tử vào BASIC.

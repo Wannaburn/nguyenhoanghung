@@ -447,6 +447,7 @@ button.ana-h{cursor:pointer}
 @media (max-width:820px){.dlx-hint{display:block}}
 @media (max-width:560px){.plan6,.plan8{padding:8px;gap:5px}.pz,.sz{padding:8px}.pz b{font-size:.92rem}.pz-i{display:none}
  .plan8{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"kho dong" "mat rac" "dien gas" "pccc san"}}
+.bs-intro{margin:0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:.9rem}
 .bs-flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .bs-flow>li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
 .bs-flow>li:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;border-left:3px solid var(--line)}
@@ -969,7 +970,78 @@ function hbIndustry(){
 
 /* Basic Skill: quy trình vận hành cơ bản tại cửa hàng.
    Mỗi quy trình: {id, t: tên, who: vị trí, src: nguồn, steps: [[tên bước, [chi tiết…]]], std: [tiêu chuẩn / lưu ý]} */
-const BASIC=[];
+/* Basic Skill: dữ liệu quy trình. Nguồn: FULL QT O2C ORDER QUẦY - PV 12.26.xlsx, 10 BẢNG CASHIER QUẦY T12.26.docx (anh Hưng gửi 30/11). */
+const BASIC=[
+ {id:'don',t:'Đón khách',who:'Phục vụ',src:'FULL QT O2C ORDER QUẦY – PV 12.26 (QT PV)',
+  intro:'Phục vụ đứng cửa chia 2 luồng theo số khách.',
+  steps:[['Order nhanh · khách lẻ 1–2 người',['Chào khách: "PPX xin chào"','Hướng dẫn tới quầy: "Mời Anh/Chị lại quầy order chọn món ạ"']],
+   ['Khi khách xếp hàng dài',['Đưa menu cầm tay cho khách tham khảo trước','Tách line từ khách số 10 → dùng tablet hỗ trợ order']],
+   ['Order group · nhóm từ 4 người',['Chào khách: "PPX xin chào"','Xác nhận số lượng: "Dạ mình đi bao nhiêu người ạ"','Mời khách ra bàn, đặt thẻ bàn đỏ, gửi menu + phiếu order','"Em gửi menu…, anh/chị xem qua, khi chọn món xong mình mang phiếu order và thẻ bàn đến quầy order và thanh toán giúp em"']]]},
+ {id:'o2c',t:'Order quầy 10 bước',who:'O2C · Thu ngân',src:'FULL QT O2C ORDER QUẦY – PV 12.26 (QT ORDER QUẦY), 10 BẢNG CASHIER QUẦY T12.26',
+  steps:[['Chào khách',['"PPX xin chào"']],
+   ['Xác nhận dịch vụ',['"Dạ mình ăn tại chỗ hay mua mang về ạ"']],
+   ['Giới thiệu CTKM, món mới, món Best-Seller',['CTKM: "Hiện tại bên em đang có chương trình…" / "Đang trong khung giờ khuyến mãi…" / "Hóa đơn của mình đã gần đủ để có khuyến mãi…"','Best-Seller: "Dạ bên em có Cơm, mì, miến, gà và Beefsteak, mình muốn dùng phần nào em giới thiệu cho mình ạ"','Khách chưa biết chọn gì thì chủ động tư vấn: "Miến bên em là miến Hàn Quốc, dễ dùng lắm, mình dùng thử Miến xèo gà hải sản nha"']],
+   ['Nhận order, nhập lên máy POS',[]],
+   ['Tư vấn thêm món phụ, món nước',['"Anh/Chị dùng thêm Salad nha, bên em có 3 loại: dầu giấm, mayonnaise và cá ngừ"','"Bên em còn có kim chi, khoai tây chiên, canh soup"','Nước: soda Blueberry, Dâu, Ổi, Kiwi; trà sữa trân châu, trà chanh dây nha đam, trà chanh hạt chia, ép tắc xí muội; nước ép sơ ri']],
+   ['Xác nhận order',['Lặp lại order để khách đối chiếu màn hình POS: "Dạ Anh/Chị kiểm tra lại món trên màn hình, em lặp lại phần ăn của mình gồm có…"']],
+   ['Thanh toán',['Hỏi khách có cần xuất hóa đơn','Hỏi thẻ giảm giá, voucher → thông báo tổng tiền','Xác nhận hình thức: "Dạ mình thanh toán tiền mặt, thẻ hay chuyển khoản ạ"','Nhận và thối tiền → gửi hóa đơn, thẻ bàn cho khách']],
+   ['Thông báo thời gian đợi món',['"Phần Gà xèo anh/chị đợi giúp em tầm 15–17 phút. Các món còn lại 8–12 phút sẽ có ạ"']],
+   ['Hướng dẫn khách nhận nước tại quầy nước',['Khi nước có sẵn / pha chế chuẩn bị kịp']],
+   ['Cảm ơn và chúc "BỮA ĂN VUI VẺ"',['"Papaxốt xin cảm ơn và chúc Anh/Chị dùng ngon miệng ạ"']]],
+  std:['Luôn quan tâm khách xếp hàng phía sau: "Anh, chị chờ em xíu nha"','Nhận và thối tiền: cầm chìa rõ tiền cho khách xem, để camera quay thấy','Đang nhận order không nói chuyện, đùa giỡn với vị trí khác','Khách đến quầy thì dù đang làm gì cũng ưu tiên phục vụ khách']},
+ {id:'giao',t:'Giao món',who:'Phục vụ',src:'FULL QT O2C ORDER QUẦY – PV 12.26 (QT BƯNG MÓN, QT PV)',
+  steps:[['Nhận món, đối chiếu bill order tại bàn ra món',[]],
+   ['Giao món theo số bàn',['Đọc tên món + xốt','Đặt món đúng vị trí của khách']],
+   ['Check bill, dùng bút gạch món đã giao',[]],
+   ['Xin phép chế xốt',['"Anh/Chị có cần chế xốt không ạ / Em xin phép được chế xốt cho Anh/Chị ạ"']],
+   ['Nhắc khách trộn đều món với xốt trước khi ăn',[]],
+   ['Thông báo đủ món → cất thẻ bàn',['Mang thẻ bàn về quầy order']],
+   ['Hướng dẫn khách bấm chuông khi cần order thêm',['Để thẻ bàn lên lại khi khách order thêm']],
+   ['Chúc khách "BỮA ĂN VUI VẺ"',[]]],
+  std:['Second order: giới thiệu thêm Kem và gà zone','Nhận order thêm: ghi chú bill order thêm, kẹp bill lên thanh ghim bill ưu tiên']},
+ {id:'don-ban',t:'Dọn – lau bàn',who:'Phục vụ',src:'FULL QT O2C ORDER QUẦY – PV 12.26 (QT PV)',
+  intro:'Khách ăn xong còn ngồi lại: "Em xin dọn bàn để mình ngồi thoải mái hơn ạ". Khách ra về: chào khách trước, dọn bàn sau.',
+  steps:[['Gom thức ăn, rác xuống mâm',[]],['Bưng mâm, chảo dơ vào khu clear',[]],['Xịt nước lau bàn',[]],['Lấy khăn xanh lau sạch bàn',[]],['Lấy khăn vàng lau khô lại bàn',[]]]},
+ {id:'cashier',t:'Ca làm Cashier',who:'Cashier',src:'10 BẢNG CASHIER QUẦY T12.26 (mô tả công việc)',
+  intro:'Nhiệm vụ chính: bán hàng, nhận order. Chào khách trong 5 giây từ khi khách vào nhà hàng, nắm target, menu, CTKM, 10 bước bán hàng, thao tác POS, máy in bill, quy trình hủy bill, cách tính doanh thu tiền mặt.',
+  steps:[['Nhận ca',['Chỉnh tề tác phong, đồng phục','Không giữ tiền riêng bên mình (phát hiện sẽ bị phạt)','Đếm tiền, đổi tiền đầu ca','Nắm số lượng hàng: món gần hết, đã hết, món cần đẩy','Nắm CTKM và target bán hàng','Kiểm tra thiết bị, tắt/mở các app bán hàng','Lau dọn khu menu, máy POS, thẻ rung, số bàn']],
+   ['Trong ca',['Chào đón khách, nhận order đúng và đủ các bước bán hàng','Thần thái tươi tắn, nhiệt tình để đẩy doanh thu và target','Xử lý tình huống trong ca','Giữ tiền trong két kỹ lưỡng khi giao và nhận tiền','Vệ sinh khu vực sạch, gọn']],
+   ['Kết ca',['Kiểm đủ tiền trong két, khu vực bàn trên POS của cả ca (bàn giao ca sau nếu có)','Ghi giấy và sổ doanh thu chính xác','Gói và sao kê số lượng tiền mặt','Bàn giao quản lý ca','Tắt máy POS, sạc các app tool','Dọn khu Cashier sạch, gọn']]],
+  std:['Chính xác, cẩn thận, trung thực, nghiêm túc','Tươi cười, giao tiếp bằng mắt, nói nhẹ nhàng, rõ ràng','Không nhăn nhó, hằn học với khách dù bất cứ lý do gì']},
+ {id:'ket-ca',t:'Kết ca doanh thu',who:'Cashier · QL ca',src:'FULL QT O2C ORDER QUẦY – PV 12.26 (Sheet1)',
+  intro:'In báo cáo bán hàng hằng ngày, đối chiếu từng hình thức thanh toán rồi tính tiền mặt giao.',
+  steps:[['Tổng doanh thu (1)',['Báo cáo doanh thu cuối ngày theo HTTT trên máy POS']],
+   ['ATM (2)',['In bill tổng kết ATM']],
+   ['QR code (3)',['Giao dịch app banking (số cuối kỳ – đầu kỳ), ghi vào giấy kết ca']],
+   ['Grab (4)',['Doanh thu thực tế trên app tool, ghi vào giấy kết ca']],
+   ['Be (5) · Xanh SM (6)',['Doanh thu thực tế sau chiết khấu trên app tool, khớp báo cáo KAS']],
+   ['Shopee (7)',['Ngân hàng thu tiền shipper thực tế sau CK, khớp báo cáo KAS']],
+   ['Phụ thu · bill hủy · chiết khấu',['Phụ thu ship giao hàng (nếu có)','Bill hủy: tổng tiền và ghi số hóa đơn','Chiết khấu = chiết khấu app + voucher Best staff + voucher khác (CTKM, voucher văn phòng…)']],
+   ['Tiền mặt giao',['= (1) – (2) – (3) – (4) – (5) – (6) – (7)','Ghi giấy kết ca, gói tiền, bàn giao QL']]],
+  std:['Hủy bill hợp lệ: khách đổi món, lỗi thao tác KAS, test phím bấm mới…','Hủy bất khả kháng: chụp bill gửi group Hủy Bill, trên bill ghi rõ lý do và chữ ký QL đứng ca','Khách đổi món: phải có bill bấm lại tương ứng với bill hủy']},
+ {id:'blast',t:'Xử lý tình huống B.L.A.S.T',who:'Nhân viên · Quản lý',src:'FULL QT O2C ORDER QUẦY – PV 12.26 (XỬ LÝ TÌNH HUỐNG)',
+  steps:[['Believe · Tin tưởng',['Chọn tin khách, thể hiện chân thành để khách tin mình sẵn sàng giải quyết']],
+   ['Listen · Lắng nghe',['Hiểu rõ nguyên nhân','Nhìn khách, thể hiện quan tâm bằng lời và ngôn ngữ cơ thể']],
+   ['Apologize · Xin lỗi',['Xin lỗi nhanh, chủ động: "Dạ cho em xin lỗi vì trải nghiệm lần này của anh/chị"','Không giải thích, phân bua, không cãi khách','Không nhận lỗi hay đổ lỗi khi chưa điều tra đủ']],
+   ['Solve · Giải pháp',['Đừng hứa, hãy làm','Trong khả năng thì giải quyết ngay; vượt quyền thì báo cấp trên']],
+   ['Thanks · Cảm ơn',['Kiểm tra khách đã hài lòng','Cảm ơn khách đã góp ý, cho cửa hàng cơ hội khắc phục']]],
+  std:['Nhân viên: tiếp nhận phàn nàn, báo quản lý ca hỗ trợ','Quản lý giải quyết: mọi vấn đề của khách; NV làm sai chuẩn hoặc đang cãi khách; khách không hài lòng với NV/sản phẩm; liên quan thực phẩm gây bệnh hoặc truyền thông; NV chưa xử lý xong'],
+  cases:[['Khách đổi món / dư món',['Vui vẻ đổi món, bù chênh lệch giá','Bếp đã làm: kiểm order bàn sau, có món đó thì mang ra bàn đó; không có thì trả vào bếp, phối hợp cashier bán món','Bếp chưa làm: cashier báo QL, note hủy bill']],
+   ['Giao nhầm món',['Xin lỗi, ưu tiên bàn này, có thể mời ly nước','"Dạ em xin lỗi, em sẽ nhanh chóng đổi lại cho mình, anh chị vui lòng đợi em xíu ạ"']],
+   ['Ra món chậm / thiếu món',['Luôn kiểm bill và các bàn còn thẻ bàn chờ món','Xin lỗi, báo thời gian chính xác, đốc thúc bếp, có thể mời ly nước']],
+   ['Hết món nhưng đã nhận order',['Xin lỗi → tư vấn món khác → có thể mời ly nước','Bất đắc dĩ: trả lại tiền']],
+   ['Chất lượng món, vật lạ, sai mô tả',['Chụp hình, báo QL','Xin phép mang vào bếp kiểm tra, đổi món','Tặng món khác hoặc 1 ly nước']],
+   ['Khách mất tài sản',['Xin lỗi → QL check camera → cùng khách đưa hướng giải quyết']],
+   ['Cashier quên báo món mới / CTKM',['Xin lỗi, thông tin lại cho khách, mời quay lại nếu đã order xong','Nhắc lại toàn bộ NV về món mới, CTKM']],
+   ['Thái độ NV không tốt',['Xin lỗi khách, niềm nở','QL tách NV khỏi khách, hỏi lý do; NV không sẵn sàng thì đổi người đứng quầy']]]},
+ {id:'foh',t:'Đào tạo kỹ năng FOH',who:'O2C · Phục vụ',src:'FULL QT O2C ORDER QUẦY – PV 12.26 (KỸ NĂNG)',
+  intro:'Hiểu slogan "BỮA ĂN VUI VẺ": Heart to heart · The gift. Khách cần thái độ nhiệt tình, nụ cười vui vẻ; món đạt chất lượng, hình ảnh chỉn chu; cửa hàng sạch sẽ.',
+  steps:[['Kỹ năng giao tiếp',['Tác phong: trang phục, gương mặt, ánh mắt, cử chỉ, giọng nói','Tập trung','Tươi cười']],
+   ['Kỹ năng bán hàng',['Tư vấn đúng cái khách cần','Tư vấn gợi ý: tăng TA → bữa ăn đầy đủ hơn','Tư vấn có lợi: up size, món giảm giá, combo, order vừa đủ','Yêu thương → ủng hộ: quan tâm thật lòng; món dưới 39k để đạt target doanh thu']],
+   ['Xử lý tình huống',['Phương pháp B.L.A.S.T','Phân quyền nhân viên và quản lý']],
+   ['Lý thuyết O2C',['Quy trình order quầy 10 bước']],
+   ['Thực hành O2C',['Hiểu và nắm lý thuyết','Làm bài Knowledge test','Thực hành bằng mô hình','Thực hành tại cửa hàng giờ cao điểm']]]}
+];
 function hbBasic(){
  if(!BASIC.length)return poster('Basic Skill · Lưu đồ','Quy trình vận hành cơ bản','Các quy trình làm việc hằng ngày tại cửa hàng: order tại quầy, phục vụ, bếp, thu ngân…',
   `<div class="empty">Chưa có quy trình. Nội dung sẽ lấy từ các quy trình anh Hưng soạn (order tại quầy, quy trình PPX).</div>`,'Nguồn: quy trình PPX do anh Hưng cung cấp.');
@@ -977,14 +1049,16 @@ function hbBasic(){
  const seg=`<div class="seg">${BASIC.map(x=>`<button class="${x===cur?'on':''}" data-act="bs-p" data-k="${x.id}">${esc(x.t)}</button>`).join('')}</div>`;
  const flow=`<ol class="bs-flow">${cur.steps.map(([n,d],i)=>`<li><span class="bs-n">${i+1}</span><div><b>${esc(n)}</b>${d&&d.length?`<ul>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></li>`).join('')}</ol>`;
  const std=cur.std&&cur.std.length?`<div class="ana-c red"><div class="ana-h"><span class="ana-n">!</span><h3>Tiêu chuẩn & lưu ý</h3></div><ul>${cur.std.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
- return poster('Basic Skill · Lưu đồ',esc(cur.t),`${cur.who?esc(cur.who)+' · ':''}${cur.steps.length} bước`,seg+flow+std,'Nguồn: '+esc(cur.src||'quy trình PPX'));
+ const intro=cur.intro?`<p class="bs-intro">${esc(cur.intro)}</p>`:'';
+ const cases=cur.cases?`<span class="lbl">Tình huống thường gặp</span><div class="ana-grid">${cur.cases.map(([n,d],i)=>`<div class="ana-c"><div class="ana-h"><span class="ana-n">${i+1}</span><h3>${esc(n)}</h3></div><ul>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:'';
+ return poster('Basic Skill · Lưu đồ',esc(cur.t),`${cur.who?esc(cur.who)+' · ':''}${cur.steps.length} bước`,seg+intro+flow+std+cases,'Nguồn: '+esc(cur.src||'quy trình PPX'));
 }
 function vHandbook(){
   const t=today(),hot=DL.filter(x=>dlHot(x,t.getDate(),t.getDay(),nowMin(),t.getMonth()+1)),hotN=hot.reduce((a,x)=>a+x.it.length,0),amN=hot.reduce((a,x)=>a+x.it.filter(i=>i[3].includes('A')).length,0);
   const md=MOD.filter(m=>(S.mod||{})[m[0]]).length,qn=QD.reduce((a,g)=>a+g.it.length,0);
   if(!['dl','vh','qd','basic','nganh'].includes(U.hbTab))U.hbTab='dl';
   const tabs=[['dl','Deadline công việc'],['vh','Kiến thức vận hành PPX'],['qd','Quy định công ty'],['basic','Basic Skill'],['nganh','Management Skill']];
-  return`<div class="head"><div><span class="lbl">Cẩm nang Papaxốt</span><h1>Cẩm nang quản lý PPX</h1><p>Deadline, kiến thức vận hành, quy định công ty và kiến thức ngành, lấy từ thư mục "Đào tạo AM Hưng".</p></div></div>
+  return`<div class="head"><div><span class="lbl">Cẩm nang Papaxốt</span><h1>Cẩm nang quản lý PPX</h1><p>Deadline, kiến thức vận hành, quy định công ty, Basic Skill (quy trình cửa hàng) và Management Skill (kiến thức ngành).</p></div></div>
   <div class="grid g3"><div class="panel kpi"><span class="lbl">Deadline hôm nay</span><span class="v">${hotN} việc</span><span class="sub">${amN} việc của AM</span></div>
   <div class="panel kpi"><span class="lbl">Quy định công ty</span><span class="v">6 nhóm</span><span class="sub">${qn} điểm chính · 17 HM vận hành</span></div>
   <div class="panel kpi"><span class="lbl">Management Skill</span><span class="v">${md}/10 module</span><div class="bar"><i style="width:${md*10}%"></i></div></div></div>
