@@ -82,5 +82,5 @@ Cập nhật: 24/11/2026. Người dùng: anh Hưng, Area Manager 3 (AM3) Papax�
 - Bản đồ TP.HCM với 9 điểm (10 cửa hàng, NKKN và Phượng Các chung một điểm). Chọn từ 2 cửa hàng để ra quãng đường, thời gian từng chặng và tổng; tự xếp thứ tự ngắn nhất, quay về điểm đầu, mở Google Maps.
 - `di-chuyen.js` là tệp tạo tự động: `python3 tai-lieu/di-chuyen/build.py <thư mục json>`; sửa ở `ui.js`, `ui.css`, `stores.py`. Quãng đường lấy sẵn từ OSRM (OpenStreetMap, hồ sơ ô tô), không gọi mạng khi chạy. Đổi tọa độ cửa hàng thì phải lấy lại dữ liệu bằng `fetch.py`.
 - Thời gian = quãng đường / tốc độ giả định (thường 24, cao điểm 16, vắng 32 km/h).
-- Tọa độ lấy từ danh sách ghim Google Maps của anh Hưng (27/12). NTR và NTT không có trong danh sách ghim nên đã bỏ khỏi bản đồ, chờ anh xác nhận.
+- Tọa độ lấy từ danh sách ghim Google Maps của anh Hưng (27/12). NTR và NTT không có trong danh sách ghim nên đã bỏ khỏi bản đồ. Anh Hưng xác nhận 2 cửa hàng đã đóng (27/12), đã xóa khỏi STORE_LIST.
 - App giờ có 2 tệp: `index.html` + `di-chuyen.js`, phải để cùng thư mục và publish cả hai.
