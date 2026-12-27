@@ -84,3 +84,4 @@ Cập nhật: 24/11/2026. Người dùng: anh Hưng, Area Manager 3 (AM3) Papax�
 - Thời gian = quãng đường / tốc độ giả định (thường 24, cao điểm 16, vắng 32 km/h).
 - Tọa độ lấy từ danh sách ghim Google Maps của anh Hưng (27/12). NTR và NTT không có trong danh sách ghim nên đã bỏ khỏi bản đồ. Anh Hưng xác nhận 2 cửa hàng đã đóng (27/12), đã xóa khỏi STORE_LIST.
 - App giờ có 2 tệp: `index.html` + `di-chuyen.js`, phải để cùng thư mục và publish cả hai.
+- Bản 2 (27/12): bản đồ vẽ trên canvas, kéo – phóng to – chụm hai ngón, tìm cửa hàng / tên đường, nhãn phút – km trên tuyến, chỉ dẫn từng ngã rẽ, mở rộng toàn màn hình. Lưới đường lấy bằng `luoi_duong.py` và `noi_duong.py` (chạy trong thư mục dữ liệu, sau `fetch.py luoi`), nên có thể thiếu hẻm nhỏ. Artifact không nhúng được Google Maps và không lấy được vị trí người dùng; hai việc này mở sang Google Maps.
