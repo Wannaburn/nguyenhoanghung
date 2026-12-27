@@ -1,0 +1,11 @@
+S=[('QTR','Quang Trung','458 Quang Trung, Gò Vấp',10.8317,106.6682),
+('NTR','Nguyễn Trãi','214 Bis Nguyễn Trãi, Quận 1',10.76298,106.68669),
+('DD','Đồng Đen','110 Đồng Đen, Tân Bình',10.7924,106.6443),
+('PH','Phạm Hùng','8A Phạm Hùng, Quận 8',10.7405,106.6690),
+('NTT','Nguyễn Thị Thập','427 Nguyễn Thị Thập, Quận 7',10.7391,106.7085),
+('SVH','Sư Vạn Hạnh','760 Sư Vạn Hạnh, Quận 10',10.7737,106.6685),
+('ATP','Aeon Tân Phú','Aeon Mall Tân Phú, 30 Bờ Bao Tân Thắng',10.8014,106.6172),
+('NKKN','NKKN + Phượng Các','213 Bis Nam Kỳ Khởi Nghĩa, Quận 3',10.7853,106.6888),
+('TSN','Tân Sơn Nhì','74 Tân Sơn Nhì, Tân Phú',10.8020,106.6335),
+('HH','Hoa Hồng','45B Hoa Hồng, Phú Nhuận',10.7968,106.6897),
+('NAT','Nguyễn Ảnh Thủ','44A Nguyễn Ảnh Thủ, Quận 12',10.8764,106.6470)]

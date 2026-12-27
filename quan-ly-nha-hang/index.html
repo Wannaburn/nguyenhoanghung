@@ -493,6 +493,7 @@ button.ana-h{cursor:pointer}
 </div>
 <div id="layer"></div>
 
+<script src="di-chuyen.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1654,6 +1655,7 @@ function seedToday(s){
 const U={planLevel:'month',planDate:today(),revMonth:new Date(today().getFullYear(),today().getMonth(),1),calMonth:new Date(today().getFullYear(),today().getMonth(),1),notesYear:today().getFullYear(),hbTab:'dl'};
 const VIEWS=[
  ['nha-hang','Bản đồ nhà hàng','<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5M9 11h.01M15 11h.01"/>','Bản đồ'],
+ ['di-chuyen','Di chuyển','<path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3z"/><path d="M9 7v13M15 4v13"/>','Đường đi'],
  ['tong-quan','Hôm nay','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>','Hôm nay'],
  ['cam-nang','Cẩm nang','<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/>','Cẩm nang'],
  ['ke-hoach','Kế hoạch','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>','Kế hoạch'],
@@ -1668,8 +1670,9 @@ function render(){
   let v=cur();if(myRole()&&VIEW_NEED[v]&&!can(VIEW_NEED[v])){v='tong-quan'}
   document.getElementById('nav').innerHTML=VIEWS.filter(([id])=>!myRole()||!VIEW_NEED[id]||can(VIEW_NEED[id])).map(([id,n,p,sh])=>`<a href="#${id}" class="${id===v?'on':''}">${ico(p)}<span class="f">${n}</span><span class="s">${sh}</span></a>`).join('');
   const el=document.getElementById('view');
-  el.innerHTML=({'tong-quan':vDash,'nha-hang':vWorld,'cam-nang':vHandbook,'ke-hoach':vPlans,'doanh-thu':vRevenue,'lich':vCal,'luu-y':vNotes,'cai-dat':vSettings}[v])();
+  el.innerHTML=({'tong-quan':vDash,'nha-hang':vWorld,'di-chuyen':()=>PPXMove.view(),'cam-nang':vHandbook,'ke-hoach':vPlans,'doanh-thu':vRevenue,'lich':vCal,'luu-y':vNotes,'cai-dat':vSettings}[v])();
   if(v==='nha-hang')mountWorld();
+  if(v==='di-chuyen')PPXMove.mount();
   const who=document.getElementById('who');if(who)who.innerHTML=myRole()?`<span class="lbl">Chức vụ</span><b>${esc(roleLabel())}</b><button data-act="change-role">Đổi chức vụ</button>`:'';
   applyLocks();
   if(!myRole()&&!layer.querySelector('[data-locked-modal]'))roleModal();
