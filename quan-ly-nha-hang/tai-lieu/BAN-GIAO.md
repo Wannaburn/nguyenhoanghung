@@ -79,8 +79,8 @@ Cập nhật: 24/11/2026. Người dùng: anh Hưng, Area Manager 3 (AM3) Papax�
 - Basic Skill: 8 quy trình (đón khách, order quầy 10 bước, giao món, dọn – lau bàn, ca Cashier, kết ca doanh thu, B.L.A.S.T, đào tạo FOH). Dữ liệu `tai-lieu/camnang/basic_skill.js`, nguồn: FULL QT O2C ORDER QUẦY – PV 12.26.xlsx và 10 BẢNG CASHIER QUẦY T12.26.docx (anh Hưng gửi). Thêm quy trình mới: thêm phần tử vào BASIC.
 
 ### Mục Di chuyển (27/12)
-- Bản đồ TP.HCM với 11 điểm (12 cửa hàng, NKKN và Phượng Các chung một điểm). Chọn từ 2 cửa hàng để ra quãng đường, thời gian từng chặng và tổng; tự xếp thứ tự ngắn nhất, quay về điểm đầu, mở Google Maps.
+- Bản đồ TP.HCM với 9 điểm (10 cửa hàng, NKKN và Phượng Các chung một điểm). Chọn từ 2 cửa hàng để ra quãng đường, thời gian từng chặng và tổng; tự xếp thứ tự ngắn nhất, quay về điểm đầu, mở Google Maps.
 - `di-chuyen.js` là tệp tạo tự động: `python3 tai-lieu/di-chuyen/build.py <thư mục json>`; sửa ở `ui.js`, `ui.css`, `stores.py`. Quãng đường lấy sẵn từ OSRM (OpenStreetMap, hồ sơ ô tô), không gọi mạng khi chạy. Đổi tọa độ cửa hàng thì phải lấy lại dữ liệu bằng `fetch.py`.
 - Thời gian = quãng đường / tốc độ giả định (thường 24, cao điểm 16, vắng 32 km/h).
-- Vị trí gần đúng, cần anh Hưng gửi ghim: NTT, PH, NAT.
+- Tọa độ lấy từ danh sách ghim Google Maps của anh Hưng (27/12). NTR và NTT không có trong danh sách ghim nên đã bỏ khỏi bản đồ, chờ anh xác nhận.
 - App giờ có 2 tệp: `index.html` + `di-chuyen.js`, phải để cùng thư mục và publish cả hai.

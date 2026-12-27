@@ -15,6 +15,7 @@ while st:
     else: c.append(st.pop())
 json.dump(c,open('tour.json','w'));P=[(s[3],s[4]) for s in S]
 get([P[i] for i in c[:56]],'t0');get([P[i] for i in c[55:]],'t1')
+if 'luoi' not in sys.argv: sys.exit()  # thêm tham số 'luoi' để lấy lại lưới đường nền
 la=[10.722+.0095*i for i in range(18)];lo=[106.600+.0098*i for i in range(14)]
 rows=[];[rows.extend([(a,b) for b in (lo if i%2 else lo[::-1])]) for i,a in enumerate(la)]
 cols=[];[cols.extend([(a,b) for a in (la if i%2 else la[::-1])]) for i,b in enumerate(lo)]

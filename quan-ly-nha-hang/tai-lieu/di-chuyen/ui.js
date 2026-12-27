@@ -16,7 +16,7 @@ window.PPXMove=(()=>{
   if(a.length<=8){(function go(p,r){if(!r.length){const l=len(p);if(l<bl-1){bl=l;b=p}return}r.forEach((c,i)=>go([...p,c],r.filter((_,j)=>j!==i)))})([a[0]],a.slice(1));return b}
   for(let on=true;on;){on=false;for(let i=1;i<a.length-1;i++)for(let j=i+1;j<a.length;j++){const n=[...b.slice(0,i),...b.slice(i,j+1).reverse(),...b.slice(j+1)],l=len(n);if(l<bl-1){b=n;bl=l;on=true}}}
   return b}
- function gmap(a){const q=c=>encodeURIComponent((by(c).c==='ATP'?'':'Papaxốt ')+by(c).a+', TP.HCM'),p=st.back?[...a,a[0]]:a;
+ function gmap(a){const q=c=>encodeURIComponent(by(c).g),p=st.back?[...a,a[0]]:a;
   return`https://www.google.com/maps/dir/?api=1&origin=${q(p[0])}&destination=${q(p[p.length-1])}${p.length>2?'&waypoints='+p.slice(1,-1).map(q).join('%7C'):''}&travelmode=two-wheeler`}
  function map(){
   const L=legs(st.sel,st.back),[W,H]=D.size;

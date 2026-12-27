@@ -26,7 +26,7 @@ for f in sorted(D.glob('[rc][0-9].json'))+[D/'t0.json',D/'t1.json']:
             c=s['geometry']['coordinates'];n=s.get('name') or s.get('ref') or ''
             nm[n]+=s['distance']
             if len(c)>1 and s['distance']>120 and not n.lower().startswith(('hẻm','ngõ')): chains.append((n,c))
-seen=set();out={'major':[],'minor':[]};big={n for n,d in nm.items() if d>9000 and n}
+seen=set();out={'major':[],'minor':[]};big={n for n,d in nm.items() if d>7000 and n}
 for n,c in chains:
     cur=[]
     def flush():
@@ -59,12 +59,10 @@ def clip(ls,e=1.5):
         if len(cur)>1:o.append(path(cur,e))
     return ''.join(o)
 lab=[(106.655,10.8185,'Sân bay Tân Sơn Nhất'),(106.676,10.842,'Gò Vấp'),(106.632,10.858,'Quận 12'),(106.6235,10.786,'Tân Phú'),(106.6555,10.801,'Tân Bình'),(106.679,10.8035,'Phú Nhuận'),(106.704,10.806,'Bình Thạnh'),(106.676,10.780,'Quận 3'),(106.699,10.773,'Quận 1'),(106.661,10.7665,'Quận 10'),(106.6485,10.7625,'Quận 11'),(106.665,10.7535,'Quận 5'),(106.655,10.7385,'Quận 8'),(106.703,10.7575,'Quận 4'),(106.714,10.7335,'Quận 7')]
-q={'NTT','PH','NAT'}
-data=dict(size=[W,HH],stores=[dict(c=c,n=n,a=a,x=round(P((lo,la))[0]),y=round(P((lo,la))[1]),**({'q':1} if c in q else {})) for c,n,a,la,lo in S],pairs=pairs,
+q=set()  # mã cửa hàng có vị trí gần đúng
+data=dict(size=[W,HH],stores=[dict(c=c,n=n,a=a,g=f'{la},{lo}',x=round(P((lo,la))[0]),y=round(P((lo,la))[1]),**({'q':1} if c in q else {})) for c,n,a,la,lo in S],pairs=pairs,
  major=''.join(out['major']),minor=''.join(out['minor']),river=clip(lines('Saigon River')),canal=clip([l for k in('Kênh Tẻ','Kênh Đôi','Rạch Bến Nghé','Kênh Tham Lương','Kênh Tàu Hủ','Kênh Nhiêu Lộc','Rạch Thị Nghè') for l in lines(k)]),
  air=clip(lines('Sân bay quốc tế Tân Sơn Nhất')),park=clip(lines('Hoàng Văn Thụ công viên')+lines('Công viên Gia Định')),
  labels=[[round(P((x,y))[0]),round(P((x,y))[1]),t]+(['w'] if t.startswith('Sông') else []) for x,y,t in lab])
 js='/* Tệp tạo tự động bởi tai-lieu/di-chuyen/build.py. Sửa ui.js, ui.css hoặc stores.py rồi chạy lại. */\nconst MV_DATA='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\nconst MV_CSS='+json.dumps((H/'ui.css').read_text())+';\n'+(H/'ui.js').read_text().replace('${CSS}','${MV_CSS}')
 (H.parent.parent/'di-chuyen.js').write_text(js);print(len(js)//1024,'KB; đường lớn:',len(big));print(sorted(big)[:60])
-for l,f in((0,'t0'),(1,'t1')):print([round(w['distance']) for w in json.load(open(D/(f+'.json')))['waypoints']][:12])
-print('DD>SVH',pairs['DD>SVH']['m'],'NAT>NTT',pairs['NAT>NTT']['m'])
