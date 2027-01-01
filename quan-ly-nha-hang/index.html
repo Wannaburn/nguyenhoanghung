@@ -495,6 +495,7 @@ button.ana-h{cursor:pointer}
 <div id="layer"></div>
 
 <script src="di-chuyen.js"></script>
+<script src="cam-nang-5s.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1055,17 +1056,18 @@ function hbBasic(){
  const cases=cur.cases?`<span class="lbl">Tình huống thường gặp</span><div class="ana-grid">${cur.cases.map(([n,d],i)=>`<div class="ana-c"><div class="ana-h"><span class="ana-n">${i+1}</span><h3>${esc(n)}</h3></div><ul>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:'';
  return poster('Basic Skill · Lưu đồ',esc(cur.t),`${cur.who?esc(cur.who)+' · ':''}${cur.steps.length} bước`,seg+intro+flow+std+cases,'Nguồn: '+esc(cur.src||'quy trình PPX'));
 }
+function hb5S(){const r=myRole(),own=['RGM','ARGM','NV'].includes(r)?opStores():null,l=STORE_LIST.filter(x=>!own||own.includes(x[0]));return PPX5S.view({S,save,toast,stores:l.length?l:STORE_LIST,store:opStore(),edit:!!r&&r!=='NV',by:roleLabel()})}
 function vHandbook(){
   const t=today(),hot=DL.filter(x=>dlHot(x,t.getDate(),t.getDay(),nowMin(),t.getMonth()+1)),hotN=hot.reduce((a,x)=>a+x.it.length,0),amN=hot.reduce((a,x)=>a+x.it.filter(i=>i[3].includes('A')).length,0);
   const md=MOD.filter(m=>(S.mod||{})[m[0]]).length,qn=QD.reduce((a,g)=>a+g.it.length,0);
-  if(!['dl','vh','qd','basic','nganh'].includes(U.hbTab))U.hbTab='dl';
-  const tabs=[['dl','Deadline công việc'],['vh','Kiến thức vận hành PPX'],['qd','Quy định công ty'],['basic','Basic Skill'],['nganh','Management Skill']];
-  return`<div class="head"><div><span class="lbl">Cẩm nang Papaxốt</span><h1>Cẩm nang quản lý PPX</h1><p>Deadline, kiến thức vận hành, quy định công ty, Basic Skill (quy trình cửa hàng) và Management Skill (kiến thức ngành).</p></div></div>
+  if(!['dl','vh','qd','s5','basic','nganh'].includes(U.hbTab))U.hbTab='dl';
+  const tabs=[['dl','Deadline công việc'],['vh','Kiến thức vận hành PPX'],['qd','Quy định công ty'],['s5','Set up 5S'],['basic','Basic Skill'],['nganh','Management Skill']];
+  return`<div class="head"><div><span class="lbl">Cẩm nang Papaxốt</span><h1>Cẩm nang quản lý PPX</h1><p>Deadline, kiến thức vận hành, quy định công ty, set up 5S, Basic Skill (quy trình cửa hàng) và Management Skill (kiến thức ngành).</p></div></div>
   <div class="grid g3"><div class="panel kpi"><span class="lbl">Deadline hôm nay</span><span class="v">${hotN} việc</span><span class="sub">${amN} việc của AM</span></div>
   <div class="panel kpi"><span class="lbl">Quy định công ty</span><span class="v">6 nhóm</span><span class="sub">${qn} điểm chính · 17 HM vận hành</span></div>
   <div class="panel kpi"><span class="lbl">Management Skill</span><span class="v">${md}/10 module</span><div class="bar"><i style="width:${md*10}%"></i></div></div></div>
   <div class="seg">${tabs.map(([k,n])=>`<button class="${U.hbTab===k?'on':''}" data-act="hb-tab" data-k="${k}">${n}</button>`).join('')}</div>
-  ${{dl:hbDeadline,vh:hbOps,qd:hbRules,basic:hbBasic,nganh:hbIndustry}[U.hbTab]()}`;
+  ${{dl:hbDeadline,vh:hbOps,qd:hbRules,s5:hb5S,basic:hbBasic,nganh:hbIndustry}[U.hbTab]()}`;
 }
 /* ---------- Nhà hàng trực tiếp: bản đồ hệ thống + mặt cắt từng nhà hàng ---------- */
 const ROLES={

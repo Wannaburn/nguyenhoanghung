@@ -85,3 +85,8 @@ Cập nhật: 24/11/2026. Người dùng: anh Hưng, Area Manager 3 (AM3) Papax�
 - Tọa độ lấy từ danh sách ghim Google Maps của anh Hưng (27/12). NTR và NTT không có trong danh sách ghim nên đã bỏ khỏi bản đồ. Anh Hưng xác nhận 2 cửa hàng đã đóng (27/12), đã xóa khỏi STORE_LIST.
 - App giờ có 2 tệp: `index.html` + `di-chuyen.js`, phải để cùng thư mục và publish cả hai.
 - Bản 2 (27/12): bản đồ vẽ trên canvas, kéo – phóng to – chụm hai ngón, tìm cửa hàng / tên đường, nhãn phút – km trên tuyến, chỉ dẫn từng ngã rẽ, mở rộng toàn màn hình. Lưới đường lấy bằng `luoi_duong.py` và `noi_duong.py` (chạy trong thư mục dữ liệu, sau `fetch.py luoi`), nên có thể thiếu hẻm nhỏ. Artifact không nhúng được Google Maps và không lấy được vị trí người dùng; hai việc này mở sang Google Maps.
+
+### Cẩm nang: tab Set up 5S (01/01/2027)
+- Tệp `cam-nang-5s.js` (publish cùng `index.html`, `di-chuyen.js`). 5 phần: Tiêu chuẩn (9 set up + 5 vệ sinh), Nhãn màu FOH/BOH, Khu vực, Nghiệm thu, Xe clear. Nguồn: BỘ QUY ĐỊNH FULL 5S.xlsx, 2. 5S XE CLEAR.xlsx.
+- Phiếu nghiệm thu lưu ở `S.s5n['<cửa hàng>|<khu>']` (có trong bản sao lưu). OM, AM, RGM, ARGM được chấm; NV chỉ xem.
+- Chờ anh Hưng xác nhận: màu nhãn nhóm phụ BOH (nâu CF hay xanh dương). Chưa đưa vào: tab treo từng kệ của từng cửa hàng (`Tap treo 5S.xlsx`, chưa có HH và NAT).
